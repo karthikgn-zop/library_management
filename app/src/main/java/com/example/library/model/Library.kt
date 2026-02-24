@@ -102,7 +102,6 @@ class Library {
         val totalUsers = users.size
 
         return """
-            Library Statistics
             Total Books: $totalBooks
             Available Books: $availableBooks
             Borrowed Books: $borrowedBooks
