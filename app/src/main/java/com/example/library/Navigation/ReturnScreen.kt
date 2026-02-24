@@ -7,6 +7,21 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import LibraryViewModel
+import android.annotation.SuppressLint
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.compose.rememberNavController
+
+@SuppressLint("ViewModelConstructorInComposable")
+@Preview(showBackground = true)
+@Composable
+fun ReturnScreenPreview(){
+    ReturnScreen(
+        nav=rememberNavController(),
+        viewModel=LibraryViewModel()
+    )
+}
+
 
 @Composable
 fun ReturnScreen(nav: NavController, viewModel: LibraryViewModel) {
@@ -18,8 +33,10 @@ fun ReturnScreen(nav: NavController, viewModel: LibraryViewModel) {
         modifier = Modifier
             .fillMaxSize()
             .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+
+        ) {
 
         Text(
             text = "Return Book",
@@ -38,7 +55,7 @@ fun ReturnScreen(nav: NavController, viewModel: LibraryViewModel) {
                 viewModel.returnBook(bId)
             } else {
                 "Enter valid Book ID"
-            }) as String
+            })
         }) {
             Text("Return")
         }

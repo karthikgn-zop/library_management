@@ -3,6 +3,7 @@ package com.example.library.Navigation
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavController
 import LibraryViewModel
+import android.annotation.SuppressLint
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.Arrangement
@@ -19,7 +20,21 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.compose.rememberNavController
+
+@RequiresApi(Build.VERSION_CODES.O)
+@SuppressLint("ViewModelConstructorInComposable")
+@Preview(showBackground = true)
+@Composable
+fun LendScreenPreview(){
+    LendScreen(
+        nav= rememberNavController(),
+        viewModel=LibraryViewModel()
+    )
+}
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun LendScreen(nav: NavController, viewModel: LibraryViewModel){

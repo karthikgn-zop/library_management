@@ -8,10 +8,24 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.navigation.NavController
 import LibraryViewModel
+import android.annotation.SuppressLint
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.compose.rememberNavController
 
+@SuppressLint("ViewModelConstructorInComposable")
+@RequiresApi(Build.VERSION_CODES.O)
+@Preview(showBackground = true)
+@Composable
+fun OverdueScreenPreview(){
+    OverdueScreen(
+        nav= rememberNavController(),
+        viewModel=LibraryViewModel()
+    )
+}
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun OverdueScreen(nav: NavController,viewModel: LibraryViewModel){

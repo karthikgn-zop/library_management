@@ -8,9 +8,21 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.navigation.NavController
 import LibraryViewModel
+import android.annotation.SuppressLint
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.compose.rememberNavController
 
-
+@SuppressLint("ViewModelConstructorInComposable")
+@Preview(showBackground = true)
+@Composable
+fun RegisterScreenPreview(){
+    RegisterScreen(
+        nav = rememberNavController(),
+        viewModel=LibraryViewModel()
+    )
+}
 @Composable
 fun RegisterScreen(nav: NavController, viewModel: LibraryViewModel) {
 
@@ -40,7 +52,7 @@ fun RegisterScreen(nav: NavController, viewModel: LibraryViewModel) {
         )
 
         Button(onClick = {
-            message = viewModel.registerUser(id.toInt(), name).toString()
+            message = viewModel.registerUser(id.toInt(), name)
         }) {
             Text("Register")
         }
