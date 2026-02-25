@@ -1,7 +1,5 @@
 package com.example.library.Navigation
 
-import androidx.compose.runtime.Composable
-import androidx.navigation.NavController
 import LibraryViewModel
 import android.annotation.SuppressLint
 import android.os.Build
@@ -18,12 +16,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.MenuBook
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.Badge
 import androidx.compose.material.icons.filled.Book
-import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.PersonAdd
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -36,6 +30,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -44,26 +39,27 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 
 @RequiresApi(Build.VERSION_CODES.O)
 @SuppressLint("ViewModelConstructorInComposable")
 @Preview(showBackground = true)
 @Composable
-fun LendScreenPreview(){
+fun LendScreenPreview() {
     LendScreen(
-        nav= rememberNavController(),
-        viewModel=LibraryViewModel()
+        nav = rememberNavController(),
+        viewModel = LibraryViewModel()
     )
 }
+
 @OptIn(ExperimentalMaterial3Api::class)
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
-fun LendScreen(nav: NavController, viewModel: LibraryViewModel){
+fun LendScreen(nav: NavController, viewModel: LibraryViewModel) {
     var bookId by remember { mutableStateOf("") }
-    var userId by remember{mutableStateOf("")}
-    var message by remember{mutableStateOf("")}
+    var userId by remember { mutableStateOf("") }
+    var message by remember { mutableStateOf("") }
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
@@ -91,8 +87,7 @@ fun LendScreen(nav: NavController, viewModel: LibraryViewModel){
                 )
             )
         }
-    ){
-        padding ->
+    ) { padding ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -109,12 +104,12 @@ fun LendScreen(nav: NavController, viewModel: LibraryViewModel){
             )
             Text(
                 text = "Issue Book to Member",
-                style= MaterialTheme.typography.titleLarge
+                style = MaterialTheme.typography.titleLarge
             )
             OutlinedTextField(
                 value = bookId,
                 onValueChange = { bookId = it },
-                label={Text("Book Id")},
+                label = { Text("Book Id") },
                 leadingIcon = {
                     Icon(Icons.Default.Book, contentDescription = null)
                 },
@@ -124,7 +119,7 @@ fun LendScreen(nav: NavController, viewModel: LibraryViewModel){
             OutlinedTextField(
                 value = userId,
                 onValueChange = { userId = it },
-                label={Text("User Id")},
+                label = { Text("User Id") },
                 leadingIcon = {
                     Icon(Icons.Default.Person, contentDescription = null)
                 },

@@ -122,7 +122,7 @@ fun RegisterScreen(nav: NavController, viewModel: LibraryViewModel) {
                     .height(50.dp),
                 shape = RoundedCornerShape(12.dp)
             ) {
-                Text("Register")
+                Text("Register User")
             }
             if (message.isNotEmpty()) {
                 Card(
