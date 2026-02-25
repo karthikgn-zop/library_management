@@ -34,7 +34,6 @@ fun MenuScreen(nav: NavController){
         Button(onClick = {nav.navigate("return")}) {Text("Return Book") }
         Button(onClick = {nav.navigate("books")}) {Text("Show Books") }
         Button(onClick = {nav.navigate("overdue")}) {Text("Overdue Book") }
-        Button(onClick = {nav.navigate("statistics")}) {Text("Library Statistics") }
 
     }
 
