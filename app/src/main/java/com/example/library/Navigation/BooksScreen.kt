@@ -1,7 +1,5 @@
 package com.example.library.Navigation
 
-import androidx.compose.runtime.Composable
-import androidx.navigation.NavController
 import LibraryViewModel
 import android.annotation.SuppressLint
 import androidx.compose.foundation.background
@@ -24,42 +22,41 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
-import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
-import com.example.library.model.Book
+
 @SuppressLint("ViewModelConstructorInComposable")
 @Preview(showBackground = true)
 @Composable
-fun BookScreenPreview(){
+fun BookScreenPreview() {
     BooksScreen(
-        nav= rememberNavController(),
-        viewModel=LibraryViewModel()
+        nav = rememberNavController(),
+        viewModel = LibraryViewModel()
     )
 
 }
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun BooksScreen(nav: NavController,viewModel: LibraryViewModel){
-    val books=viewModel.getBooks()
+fun BooksScreen(nav: NavController, viewModel: LibraryViewModel) {
+    val books = viewModel.getBooks()
     @OptIn(ExperimentalMaterial3Api::class)
     Scaffold(
         topBar = {
@@ -97,21 +94,20 @@ fun BooksScreen(nav: NavController,viewModel: LibraryViewModel){
             )
         }
     ) { padding ->
-        if (books.isEmpty()){
+        if (books.isEmpty()) {
             Box(
-                modifier= Modifier
+                modifier = Modifier
                     .fillMaxSize()
                     .padding(padding),
                 contentAlignment = Alignment.Center
 
-            ){
+            ) {
                 Text(
                     "No Books Available",
                     style = MaterialTheme.typography.titleMedium
                 )
             }
-        }
-        else{
+        } else {
             LazyColumn(
                 modifier = Modifier
                     .fillMaxSize()
@@ -120,8 +116,8 @@ fun BooksScreen(nav: NavController,viewModel: LibraryViewModel){
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                items(books){
-                    book->BookCard(book)
+                items(books) { book ->
+                    BookCard(book)
                 }
             }
         }
@@ -135,7 +131,7 @@ fun BookCard(book: com.example.library.model.Book) {
     val statusColor = if (isAvailable) Color(0xFF2E7D32) else Color(0xFFC62828)
     val statusText = if (isAvailable) "Available" else "Borrowed"
 
-    Card (
+    Card(
         shape = RoundedCornerShape(16.dp),
         elevation = CardDefaults.cardElevation(8.dp),
         modifier = Modifier.fillMaxWidth()
@@ -145,7 +141,7 @@ fun BookCard(book: com.example.library.model.Book) {
             modifier = Modifier.padding(16.dp)
         ) {
 
-            Row (
+            Row(
                 verticalAlignment = Alignment.CenterVertically
             ) {
 
