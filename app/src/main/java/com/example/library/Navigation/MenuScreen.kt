@@ -87,7 +87,7 @@ fun MenuScreen(nav: NavController) {
             ) {
 
                 MenuCard(
-                    icon = Icons.Default.Person,
+                    icon = Icons.Default.PersonAdd,
                     title = "Register User"
                 ) { nav.navigate("register") }
 
