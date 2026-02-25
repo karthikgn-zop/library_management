@@ -22,19 +22,6 @@ fun MenuScreenPreview(){
 }
 @Composable
 fun MenuScreen(nav: NavController){
-    Column(
-        modifier = Modifier
-            .fillMaxSize(),
-        verticalArrangement=Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
-        ){
-        Text("Library Menu", style = MaterialTheme.typography.headlineLarge)
-        Button(onClick = {nav.navigate("register")}) {Text("Register User") }
-        Button(onClick = {nav.navigate("lend")}) {Text("Lend Book") }
-        Button(onClick = {nav.navigate("return")}) {Text("Return Book") }
-        Button(onClick = {nav.navigate("books")}) {Text("Show Books") }
-        Button(onClick = {nav.navigate("overdue")}) {Text("Overdue Book") }
 
-    }
 
 }
