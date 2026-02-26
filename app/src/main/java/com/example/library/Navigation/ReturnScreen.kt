@@ -130,7 +130,7 @@ fun ReturnScreen(nav: NavController, viewModel: LibraryViewModel) {
             ) {
                 Text("Confirm Return")
             }
-            if (message.isEmpty()){
+            if (message.isNotEmpty()){
                 val s=message.contains("success",true)
                 Card(
                     modifier = Modifier.fillMaxWidth(),

@@ -17,12 +17,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 
-@Preview(showBackground = true)
-@Composable
-fun MenuScreenPreview() {
-    val navController = rememberNavController()
-    MenuScreen(nav = navController)
-}
+
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
