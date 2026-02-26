@@ -9,6 +9,15 @@ import androidx.lifecycle.ViewModel
 import androidx.navigation.NavController
 import LibraryViewModel
 import android.annotation.SuppressLint
+import android.widget.Button
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.Badge
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.PersonAdd
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -30,37 +39,106 @@ fun RegisterScreen(nav: NavController, viewModel: LibraryViewModel) {
     var name by remember { mutableStateOf("") }
     var message by remember { mutableStateOf("") }
 
-    Column(
-        modifier = Modifier.padding(16.dp)
-            .fillMaxSize(),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-
-        Text("Register User", style = MaterialTheme.typography.headlineSmall)
-
-        OutlinedTextField(
-            value = id,
-            onValueChange = { id = it },
-            label = { Text("User ID") }
-        )
-
-        OutlinedTextField(
-            value = name,
-            onValueChange = { name = it },
-            label = { Text("Name") }
-        )
-
-        Button(onClick = {
-            message = viewModel.registerUser(id.toInt(), name)
-        }) {
-            Text("Register")
+    @OptIn(ExperimentalMaterial3Api::class)
+    Scaffold(
+        topBar = {
+            CenterAlignedTopAppBar(
+                title = {
+                    Text(
+                        text = "User Registration",
+                        style = MaterialTheme.typography.headlineSmall
+                    )
+                },
+                navigationIcon = {
+                    IconButton(
+                        onClick = { nav.popBackStack() }
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.ArrowBack,
+                            contentDescription = "Back"
+                        )
+                    }
+                },
+                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.secondary,
+                    titleContentColor = MaterialTheme.colorScheme.onTertiary,
+                    navigationIconContentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                    actionIconContentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                )
+            )
         }
+    ) {
+        padding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding)
+                .padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(20.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Icon(
+                imageVector = Icons.Default.PersonAdd,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.secondary,
+                modifier = Modifier.size(60.dp)
+            )
+            Text(
+                text = "Create Library Member",
+                style = MaterialTheme.typography.titleLarge,
+            )
+            OutlinedTextField(
+                value = id,
+                onValueChange = { id = it },
+                label={Text("User Id")},
+                leadingIcon = {
+                    Icon(Icons.Default.Badge, contentDescription = null)
+                },
+                modifier = Modifier.fillMaxWidth(),
+                singleLine = true
+            )
+            OutlinedTextField(
+                value = name,
+                onValueChange = { name = it },
+                label={Text("User Name")},
+                leadingIcon = {
+                    Icon(Icons.Default.Person, contentDescription = null)
+                },
+                modifier = Modifier.fillMaxWidth(),
+                singleLine = true
+            )
+            Button(
+                onClick = {
+                    val userId = id.toIntOrNull()
 
-        Text(message)
+                    if (userId != null && name.isNotBlank()) {
+                        message = viewModel.registerUser(userId, name)
+                    } else {
+                        message = "Please enter valid details"
+                    }
+                },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(50.dp),
+                shape = RoundedCornerShape(12.dp)
+            ) {
+                Text("Register User")
+            }
+            if (message.isNotEmpty()) {
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.primaryContainer
+                    )
+                ) {
+                    Text(
+                        text = message,
+                        modifier = Modifier.padding(12.dp)
+                    )
+                }
+            }
 
-        Button(onClick = { nav.popBackStack() }) {
-            Text("Back")
+            Spacer(modifier = Modifier.weight(1f))
         }
     }
 }
